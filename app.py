@@ -12,8 +12,10 @@ from detection.ai_detector import detect_ai_image
 load_dotenv()
 
 BASE_DIR = Path(__file__).resolve().parent
-UPLOAD_DIR = BASE_DIR / "uploads"
+import os
 
+UPLOAD_DIR = Path("/tmp/truthlens_uploads")
+UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 ALLOWED_EXTENSIONS = {"jpg", "jpeg", "png", "webp"}
 MAX_UPLOAD_SIZE = 10 * 1024 * 1024
 
