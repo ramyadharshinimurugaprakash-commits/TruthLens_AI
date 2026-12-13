@@ -1,0 +1,30 @@
+[{"stream_name":"stderr","time":9.820201532,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.820254588,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.820261943,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.820265876,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.604674996,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.604722223,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.604728747,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.60473295,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":12.299930368,"data":"Model path: /kaggle/input/datasets/ramyadharshinim/truthlens-cnn-model/truthlens_cnn.pth\n"}
+,{"stream_name":"stderr","time":21.374619721,"data":"/tmp/ipykernel_16/3061212392.py:54: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html\n"}
+,{"stream_name":"stderr","time":21.374669933,"data":"  torch.onnx.export(\n"}
+,{"stream_name":"stderr","time":21.3746745,"data":"\n"}
+,{"stream_name":"stderr","time":21.374677236,"data":"/tmp/ipykernel_16/3061212392.py:54: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html\n"}
+,{"stream_name":"stderr","time":21.374680761,"data":"  torch.onnx.export(\n"}
+,{"stream_name":"stdout","time":21.976598778,"data":"ONNX export successful!\n"}
+,{"stream_name":"stdout","time":21.976649517,"data":"File exists: True\n"}
+,{"stream_name":"stdout","time":21.976656102,"data":"File size: 2.36 MB\n"}
+,{"stream_name":"stdout","time":22.117975422,"data":"ZIP created: True\n"}
+,{"stream_name":"stdout","time":22.118015727,"data":"ZIP size: 2.18 MB\n"}
+,{"stream_name":"stdout","time":22.141635679,"data":"ZIP exists: True\n"}
+,{"stream_name":"stdout","time":22.141676035,"data":"ZIP size: 2284010\n"}
+,{"stream_name":"stderr","time":25.92195944,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":25.922015044,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":26.103706148,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":26.103739436,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":26.997386515,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":27.08884952,"data":"[NbConvertApp] Writing 8905 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":30.206362227,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":30.835239388,"data":"[NbConvertApp] Writing 289063 bytes to __results__.html\n"}
+]
