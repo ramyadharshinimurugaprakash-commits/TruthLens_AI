@@ -1,0 +1,11 @@
+Flask
+Flask-SQLAlchemy
+Flask-Login
+Flask-WTF
+python-dotenv
+Pillow
+numpy
+opencv-python-headless
+scikit-learn
+matplotlib
+pandas
