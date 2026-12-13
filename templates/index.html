@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TruthLens AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h2 class="logo">TruthLens <span>AI</span></h2>
+    <nav>
+        <a href="/">Home</a>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <p class="tag">AI-POWERED DIGITAL FORENSICS</p>
+    <h1>Discover What's <span>Real.</span></h1>
+
+    <p class="description">
+        Detect AI-generated images, manipulated photographs
+        and potential deepfakes using intelligent ML technology.
+    </p>
+
+    <div class="upload-box">
+        <h2>Image Analysis</h2>
+        <p>Select an image to prepare it for forensic analysis.</p>
+
+        <form id="uploadForm">
+            <input type="file" id="imageInput"
+                   accept=".jpg,.jpeg,.png,.webp" required>
+            <br>
+            <button type="submit">Upload Image</button>
+        </form>
+
+        <div id="preview"></div>
+        <p id="result"></p>
+    </div>
+</section>
+
+<section id="features" class="features">
+    <h2>Our Detection Engines</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>AI Image Detection</h3>
+            <p>Detect AI-generated images.</p>
+        </div>
+        <div class="card">
+            <h3>Image Manipulation</h3>
+            <p>Identify suspicious image editing.</p>
+        </div>
+        <div class="card">
+            <h3>Deepfake Detection</h3>
+            <p>Analyze potentially manipulated faces.</p>
+        </div>
+    </div>
+</section>
+
+<section id="about" class="about">
+    <h2>About TruthLens AI</h2>
+    <p>Trust What You See. Verify What You Share.</p>
+</section>
+
+<footer>© 2026 TruthLens AI</footer>
+
+<script>
+const form = document.getElementById("uploadForm");
+const input = document.getElementById("imageInput");
+const preview = document.getElementById("preview");
+const result = document.getElementById("result");
+
+input.addEventListener("change", () => {
+    preview.innerHTML = "";
+    result.textContent = "";
+
+    const file = input.files[0];
+    if (!file) return;
+
+    const imageURL = URL.createObjectURL(file);
+    const img = document.createElement("img");
+    img.src = imageURL;
+    img.alt = "Selected image preview";
+    img.style.maxWidth = "250px";
+    img.style.marginTop = "20px";
+    img.onload = () => URL.revokeObjectURL(imageURL);
+    preview.appendChild(img);
+});
+
+form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const file = input.files[0];
+    if (!file) {
+        result.textContent = "Please select an image.";
+        return;
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+        result.textContent = "Image must be 10 MB or less.";
+        return;
+    }
+
+    const data = new FormData();
+    data.append("image", file);
+
+    result.textContent = "Uploading image...";
+
+    try {
+        const response = await fetch("/upload", {
+            method: "POST",
+            body: data
+        });
+
+        const answer = await response.json();
+        if (response.ok) {
+    result.innerHTML = `
+        <h2>AI Analysis Result</h2>
+        <h3>Prediction: ${answer.prediction}</h3>
+        <p>Confidence: ${answer.confidence}%</p>
+        <p>Fake Probability: ${answer.fake_probability}%</p>
+        <p>Real Probability: ${answer.real_probability}%</p>
+        <p>${answer.notice}</p>
+    `;
+} else {
+    result.textContent = answer.error || "Analysis failed.";
+}
+
+    } catch (error) {
+        result.textContent = "Upload failed. Please try again.";
+    }
+});
+</script>
+
+</body>
+</html>
