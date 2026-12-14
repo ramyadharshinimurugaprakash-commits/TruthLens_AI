@@ -1,71 +1,128 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TruthLens AI</title>
+    <title>TruthLens AI | Discover What's Real</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
 
-<header>
-    <h2 class="logo">TruthLens <span>AI</span></h2>
+<!-- Navbar -->
+<header class="navbar">
+    <a href="/" class="logo">TruthLens <span>AI</span></a>
+
     <nav>
         <a href="/">Home</a>
         <a href="#features">Features</a>
         <a href="#about">About</a>
     </nav>
+
+    <a href="#upload" class="nav-btn">Get Started</a>
 </header>
 
+<!-- Hero Section -->
 <section class="hero">
-    <p class="tag">AI-POWERED DIGITAL FORENSICS</p>
-    <h1>Discover What's <span>Real.</span></h1>
 
-    <p class="description">
-        Detect AI-generated images, manipulated photographs
-        and potential deepfakes using intelligent ML technology.
-    </p>
+    <div class="hero-content">
+        <span class="tag">AI POWERED IMAGE DETECTION</span>
 
-    <div class="upload-box">
-        <h2>Image Analysis</h2>
-        <p>Select an image to prepare it for forensic analysis.</p>
+        <h1>
+            Discover What's<br>
+            <span>Real.</span>
+        </h1>
+
+        <p class="description">
+            Detect AI-generated images and manipulated photographs
+            using intelligent AI technology.
+            Verify images before you trust or share them.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#upload" class="primary-btn">Upload Image →</a>
+            <a href="#features" class="secondary-btn">Learn More</a>
+        </div>
+    </div>
+
+    <!-- Upload Section -->
+    <div class="upload-box" id="upload">
+        <div class="upload-icon">↑</div>
+
+        <h2>Upload Your Image</h2>
+
+        <p>Choose an image to analyze whether it is real or AI-generated.</p>
 
         <form id="uploadForm">
+            <label for="imageInput" class="file-label">
+                Choose Image
+            </label>
+
             <input type="file" id="imageInput"
                    accept=".jpg,.jpeg,.png,.webp" required>
-            <br>
-            <button type="submit">Upload Image</button>
+
+            <p class="file-info">Supports JPG, PNG and WEBP • Max 10 MB</p>
+
+            <div id="preview"></div>
+
+            <button type="submit" class="analyze-btn">
+                Analyze Image →
+            </button>
         </form>
 
-        <div id="preview"></div>
-        <p id="result"></p>
+        <div id="result" aria-live="polite"></div>
     </div>
+
 </section>
 
+<!-- Features -->
 <section id="features" class="features">
-    <h2>Our Detection Engines</h2>
+
+    <h2>Our Features</h2>
+    <p class="section-description">
+        Smart technology to help identify digital image authenticity.
+    </p>
+
     <div class="cards">
+
         <div class="card">
+            <div class="feature-icon">▧</div>
             <h3>AI Image Detection</h3>
-            <p>Detect AI-generated images.</p>
+            <p>Identify images generated using artificial intelligence.</p>
         </div>
+
         <div class="card">
+            <div class="feature-icon">✓</div>
             <h3>Image Manipulation</h3>
-            <p>Identify suspicious image editing.</p>
+            <p>Analyze images for possible editing and alterations.</p>
         </div>
+
         <div class="card">
+            <div class="feature-icon">◎</div>
             <h3>Deepfake Detection</h3>
-            <p>Analyze potentially manipulated faces.</p>
+            <p>Help identify potentially manipulated faces and images.</p>
         </div>
+
     </div>
 </section>
 
+<!-- About -->
 <section id="about" class="about">
     <h2>About TruthLens AI</h2>
-    <p>Trust What You See. Verify What You Share.</p>
+
+    <p>
+        TruthLens AI helps users understand the authenticity of digital
+        images through AI-powered image analysis.
+        Our goal is to promote trust and awareness in the digital world.
+    </p>
+
+    <h3>Trust What You See. Verify What You Share.</h3>
 </section>
 
-<footer>© 2026 TruthLens AI</footer>
+<!-- Footer -->
+<footer>
+    <p>© 2026 TruthLens AI. All Rights Reserved.</p>
+</footer>
 
 <script>
 const form = document.getElementById("uploadForm");
@@ -75,17 +132,18 @@ const result = document.getElementById("result");
 
 input.addEventListener("change", () => {
     preview.innerHTML = "";
-    result.textContent = "";
+    result.innerHTML = "";
 
     const file = input.files[0];
     if (!file) return;
 
     const imageURL = URL.createObjectURL(file);
     const img = document.createElement("img");
+
     img.src = imageURL;
     img.alt = "Selected image preview";
-    img.style.maxWidth = "250px";
-    img.style.marginTop = "20px";
+    img.className = "preview-image";
+
     img.onload = () => URL.revokeObjectURL(imageURL);
     preview.appendChild(img);
 });
@@ -94,6 +152,7 @@ form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const file = input.files[0];
+
     if (!file) {
         result.textContent = "Please select an image.";
         return;
@@ -107,7 +166,7 @@ form.addEventListener("submit", async (event) => {
     const data = new FormData();
     data.append("image", file);
 
-    result.textContent = "Uploading image...";
+    result.textContent = "Analyzing your image...";
 
     try {
         const response = await fetch("/upload", {
@@ -116,18 +175,35 @@ form.addEventListener("submit", async (event) => {
         });
 
         const answer = await response.json();
+
+        result.innerHTML = "";
+
         if (response.ok) {
-    result.innerHTML = `
-        <h2>AI Analysis Result</h2>
-        <h3>Prediction: ${answer.prediction}</h3>
-        <p>Confidence: ${answer.confidence}%</p>
-        <p>Fake Probability: ${answer.fake_probability}%</p>
-        <p>Real Probability: ${answer.real_probability}%</p>
-        <p>${answer.notice}</p>
-    `;
-} else {
-    result.textContent = answer.error || "Analysis failed.";
-}
+            const heading = document.createElement("h2");
+            heading.textContent = "AI Analysis Result";
+
+            result.appendChild(heading);
+
+            const details = [
+                ["Prediction", answer.prediction],
+                ["Confidence", answer.confidence + "%"],
+                ["Fake Probability", answer.fake_probability + "%"],
+                ["Real Probability", answer.real_probability + "%"]
+            ];
+
+            details.forEach(([label, value]) => {
+                const p = document.createElement("p");
+                p.textContent = label + ": " + value;
+                result.appendChild(p);
+            });
+
+            const notice = document.createElement("p");
+            notice.textContent = answer.notice || "";
+            result.appendChild(notice);
+
+        } else {
+            result.textContent = answer.error || "Analysis failed.";
+        }
 
     } catch (error) {
         result.textContent = "Upload failed. Please try again.";
