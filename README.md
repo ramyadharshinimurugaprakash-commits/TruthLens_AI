@@ -5,7 +5,7 @@
 
 TruthLens AI is an AI-based application that detects whether an uploaded image is REAL or AI-GENERATED.
 
-🌐 **Live Demo:** https://truth-lens-ai-ashen.vercel.app
+🌐 **Live Demo:** truth-lens-ai-three-zeta.vercel.app
 
 ### Features
 - AI Image Detection
