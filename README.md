@@ -21,5 +21,5 @@ TruthLens AI is an AI-based application that detects whether an uploaded image i
 - CNN Deep Learning Model
 
 ### Live Website
-https://truth-lens-ai-ashen.vercel.app
+https://truth-lens-ai-three-zeta.vercel.app/
 
